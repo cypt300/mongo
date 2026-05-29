@@ -1,0 +1,64 @@
+/* =========================================
+   PART A - Text Search Using Catalog Data
+   ========================================= */
+
+use kannadaMovies
+
+db.createCollection("catalog")
+
+/* Verify Documents Count */
+db.catalog.countDocuments()
+
+/* Create Text Index */
+db.catalog.createIndex({
+    name: "text",
+    genre: "text"
+})
+
+/* Text Search for Word in Name Field */
+db.catalog.find({
+    $text: {
+        $search: "maga"
+    }
+})
+
+/* Text Search for Word in Genre Field */
+db.catalog.find({
+    $text: {
+        $search: "comedy"
+    }
+})
+
+/* Text Search for Exact Phrase */
+db.catalog.find({
+    $text: {
+        $search: "\"tappida Maga\""
+    }
+})
+
+
+/* =========================================
+   PART B - Excluding Words and Phrases
+   ========================================= */
+
+/* Exclude Documents Containing the Word "action" */
+db.catalog.find({
+    $text: {
+        $search: "crime romance -action"
+    },
+    year: 2021
+})
+
+/* Exclude Documents Containing the Phrase "da maga" */
+db.catalog.find({
+    $text: {
+        $search: 'maga -"da maga"'
+    }
+})
+
+/* Alternative Escape Sequence Method */
+db.catalog.find({
+    $text: {
+        $search: "maga -\\\"da maga\\\""
+    }
+})

@@ -1,0 +1,167 @@
+/* =========================================
+   PART A - Different Types of Indexes
+   ========================================= */
+
+use companyDB
+
+db.createCollection("employees")
+
+db.employees.insertMany([
+{
+    name: "Alice",
+    email: "alice@example.com",
+    dept: "HR",
+    skills: ["communication", "leadership"]
+},
+{
+    name: "Bob",
+    email: "bob@example.com",
+    dept: "Engineering",
+    skills: ["JavaScript", "MongoDB"]
+},
+{
+    name: "Charlie",
+    dept: "HR",
+    skills: ["recruitment"]
+},
+{
+    name: "David",
+    email: "david@example.com",
+    dept: "Engineering"
+},
+{
+    name: "Eve",
+    email: "eve@example.com",
+    dept: "Finance",
+    skills: ["accounting", "Excel"]
+}
+])
+
+/* 1. Unique Index on Email */
+db.employees.createIndex(
+{
+    email: 1
+},
+{
+    unique: true
+}
+)
+
+/* 2. Sparse Index on Email */
+db.employees.createIndex(
+{
+    email: 1
+},
+{
+    sparse: true
+}
+)
+
+/* 3. Compound Index on Department and Name */
+db.employees.createIndex(
+{
+    dept: 1,
+    name: 1
+}
+)
+
+/* Query using Compound Index */
+db.employees.find({
+    dept: "HR",
+    name: "Alice"
+})
+
+/* 4. Multikey Index on Skills */
+db.employees.createIndex(
+{
+    skills: 1
+}
+)
+
+/* Query using Multikey Index */
+db.employees.find({
+    skills: "MongoDB"
+})
+
+/* 5. View All Indexes */
+db.employees.getIndexes()
+
+
+/* =========================================
+   PART B - Query Optimization Using Indexes
+   ========================================= */
+
+use ecommerceDB
+
+db.createCollection("products")
+
+db.products.insertMany([
+{
+    name: "Laptop",
+    category: "Electronics",
+    price: 1000,
+    stock: 10
+},
+{
+    name: "Smartphone",
+    category: "Electronics",
+    price: 500,
+    stock: 50
+},
+{
+    name: "Desk Chair",
+    category: "Furniture",
+    price: 150,
+    stock: 5
+},
+{
+    name: "Notebook",
+    category: "Stationery",
+    price: 5,
+    stock: 100
+},
+{
+    name: "Monitor",
+    category: "Electronics",
+    price: 200,
+    stock: 20
+}
+])
+
+/* Query Without Index */
+db.products.find({
+    category: "Electronics",
+    price: {
+        $lt: 600
+    }
+}).explain("executionStats")
+
+/* Create Compound Index */
+db.products.createIndex({
+    category: 1,
+    price: 1
+})
+
+/* Query After Creating Index */
+db.products.find({
+    category: "Electronics",
+    price: {
+        $lt: 600
+    }
+}).explain("executionStats")
+
+/* Check totalDocsExamined */
+db.products.find({
+    category: "Electronics",
+    price: {
+        $lt: 600
+    }
+}).explain("executionStats").executionStats.totalDocsExamined
+
+/* Check executionTimeMillisEstimate */
+db.products.find({
+    category: "Electronics",
+    price: {
+        $lt: 600
+    }
+}).explain("executionStats").executionStats.executionTimeMillisEstimate

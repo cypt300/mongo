@@ -1,0 +1,140 @@
+/* =========================================
+   PART A - Select and Ignore Fields
+   ========================================= */
+
+/* Including Specific Fields */
+db.BookDetails.find(
+{},
+{
+    category: 1,
+    title: 1,
+    price: 1
+}
+)
+
+/* Including Specific Fields and Excluding _id */
+db.BookDetails.find(
+{},
+{
+    category: 1,
+    title: 1,
+    price: 1,
+    _id: 0
+}
+)
+
+/* Combining Filter and Projection */
+db.BookDetails.find(
+{
+    title: "Clean Code"
+},
+{
+    category: 1,
+    title: 1,
+    price: 1,
+    _id: 0
+}
+)
+
+/* Excluding Specific Fields */
+db.BookDetails.find(
+{
+    title: "Clean Code"
+},
+{
+    category: 0,
+    _id: 0
+}
+)
+
+
+/* =========================================
+   PART B - Display First 5 Documents
+   ========================================= */
+
+/* Count Total Documents */
+db.BookDetails.countDocuments()
+
+/* Display First 5 Documents */
+db.BookDetails.find().limit(5)
+
+/* Display Selected Fields with Limit */
+db.BookDetails.find(
+{},
+{
+    category: 1,
+    title: 1,
+    price: 1,
+    _id: 0
+}
+).limit(5)
+
+/* Skip First 2 Documents */
+db.BookDetails.find().skip(2)
+
+
+/* =========================================
+   Sorting Documents using sort()
+   ========================================= */
+
+/* Skip and Sort by Category */
+db.BookDetails.find()
+.skip(2)
+.sort({
+    category: 1
+})
+
+/* Sort and Limit */
+db.BookDetails.find()
+.sort({ _id: 1 })
+.limit(4)
+
+/* Sort with Projection */
+db.BookDetails.find(
+{},
+{
+    title: 1,
+    author: 1,
+    year: 1,
+    _id: 0
+}
+).sort({ _id: 1 }).limit(4)
+
+/* Sort by Year Ascending */
+db.BookDetails.find(
+{},
+{
+    title: 1,
+    author: 1,
+    year: 1,
+    _id: 0
+}
+).sort({
+    year: 1
+}).limit(6)
+
+/* Sort by Year Descending */
+db.BookDetails.find(
+{},
+{
+    title: 1,
+    author: 1,
+    year: 1,
+    _id: 0
+}
+).sort({
+    year: -1
+}).limit(6)
+
+/* Sort by created_at Descending */
+db.BookDetails.find(
+{},
+{
+    title: 1,
+    author: 1,
+    year: 1,
+    _id: 0
+}
+).sort({
+    created_at: -1
+}).limit(4)

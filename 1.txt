@@ -1,0 +1,254 @@
+use ProgrammingBooks
+
+db.createCollection("BookDetails")
+
+db.BookDetails.insertOne({
+    _id: 1,
+    title: "Clean Code",
+    author: "Robert C. Martin",
+    category: "Software Development",
+    year: 2008
+})
+
+db.BookDetails.insertMany([
+{
+    _id: 2,
+    title: "Clean Code",
+    author: "Robert C. Martin",
+    category: "Software Development",
+    year: 2008
+},
+{
+    _id: 3,
+    title: "JavaScript: The Good Parts",
+    author: "Douglas Crockford",
+    category: "JavaScript",
+    year: 2008
+},
+{
+    _id: 4,
+    title: "Design Patterns",
+    author: "Erich Gamma",
+    category: "Software Design",
+    year: 1994
+},
+{
+    _id: 5,
+    title: "Introduction to Algorithms",
+    author: "Thomas H. Cormen",
+    category: "Algorithms",
+    year: 2009
+},
+{
+    _id: 6,
+    title: "Python Crash Course",
+    author: "Eric Matthes",
+    category: "Python",
+    year: 2015
+}
+])
+
+db.BookDetails.find()
+
+db.BookDetails.find({ year: 2008 }).pretty()
+
+db.BookDetails.find({
+    $and: [
+        { category: "Software Development" },
+        { year: 2008 }
+    ]
+}).pretty()
+
+db.BookDetails.find({
+    $or: [
+        { category: "JavaScript" },
+        { year: 2015 }
+    ]
+}).pretty()
+
+db.BookDetails.find({
+    category: {
+        $in: ["JavaScript", "Software Development"]
+    }
+}).pretty()
+
+
+
+
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+db.BookDetails.find({
+    year: { $gt: 2000 }
+}).pretty()
+
+db.BookDetails.find({
+    year: { $gte: 2000 }
+}).pretty()
+
+db.BookDetails.find({
+    year: { $lt: 2000 }
+}).pretty()
+
+db.BookDetails.find({
+    year: { $lte: 2000 }
+}).pretty()
+
+db.BookDetails.find({
+    year: { $ne: 2000 }
+}).pretty()
+
+db.BookDetails.find({
+    category: {
+        $in: ["JavaScript", "Software Development"]
+    }
+}).pretty()
+
+db.BookDetails.find({
+    category: {
+        $nin: ["JavaScript", "Software Development"]
+    }
+}).pretty()
+
+db.BookDetails.find({
+    $and: [
+        { year: { $gt: 2010 } },
+        { category: { $eq: "Java and J2EE" } }
+    ]
+})
+
+db.BookDetails.updateOne(
+{
+    title: "Clean Code: A Handbook of Agile Software Craftsmanship"
+},
+{
+    $set: { author: "vtucode" }
+}
+)
+
+db.BookDetails.updateMany(
+{
+    year: { $lt: 2010 }
+},
+{
+    $set: { category: "vtucode website" }
+}
+)
+
+db.BookDetails.find({
+    year: { $lt: 2010 }
+}).pretty()
+
+db.BookDetails.updateMany(
+{
+    category: { $exists: true }
+},
+{
+    $set: { publisher: "McGrawHill" }
+}
+)
+
+db.BookDetails.findOneAndUpdate(
+{
+    category: "Python"
+},
+{
+    $set: {
+        title: "Python: Complete Reference"
+    }
+},
+{
+    returnDocument: "after"
+}
+)
+
+db.BookDetails.findAndModify({
+    query: {
+        category: "Python"
+    },
+    update: {
+        $set: {
+            title: "Python: For Beginners",
+            year: 2015
+        }
+    }
+})
+
+db.BookDetails.findAndModify({
+    query: {
+        category: "Python Programming"
+    },
+    update: {
+        $set: {
+            title: "Python: For Beginners",
+            year: 2015
+        }
+    },
+    new: true
+})
+
+db.BookDetails.findAndModify({
+    query: {
+        category: "Python Programming"
+    },
+    sort: {
+        score: 1
+    },
+    remove: true
+})
+
+db.BookDetails.findAndModify({
+    query: {
+        category: "Java and J2EE"
+    },
+    update: {
+        $set: {
+            title: "JAVA2: Complete Reference",
+            year: 2012
+        }
+    },
+    upsert: true,
+    new: true
+})
+
+db.BookDetails.deleteOne({
+    _id: 2
+})
+
+db.BookDetails.deleteMany({
+    year: { $lt: 1995 }
+})
+
+db.BookDetails.deleteMany({})
+
+db.BookDetails.find().pretty()
+
+db.BookDetails.find(
+{},
+{
+    category: 1,
+    title: 1,
+    price: 1
+}
+)
+
+db.BookDetails.find(
+{},
+{
+    category: 1,
+    title: 1,
+    price: 1,
+    _id: 0
+}
+)
+
+db.BookDetails.find(
+{
+    title: "Clean Code"
+},
+{
+    category: 1,
+    title: 1,
+    price: 1,
+    _id: 0
+}
+)
